@@ -1,0 +1,13 @@
+body{
+    background-color: #e7e7e7;
+}
+.container{
+    background-color: #e7e7e7;
+    align-items: center;
+    justify-content: center;
+    padding: 200px;
+    margin-left: 300px;
+    max-width: fit-content;
+    max-height: 100px;
+    align-content: center;
+}
