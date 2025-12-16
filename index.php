@@ -11,7 +11,7 @@ $cat = mysqli_query($koneksi, "SELECT * FROM category");
 $filter_kategori = isset($_GET['category']) ? $_GET['category'] :'';
 
 if(!empty($filter_kategori)){
-    $sql .= "AND todo.id_category = '$filter_kategori'";
+    $sql .= " AND todo.id_category = '$filter_kategori'";
 }
 
 $query = mysqli_query($koneksi,$sql);
@@ -68,12 +68,12 @@ $query = mysqli_query($koneksi,$sql);
 </head>
 <body>
     <form method="GET">
-        <select name="category" onchange="this.from.submit()">
+        <select name="category" onchange="this.form.submit()">
             <option value="">Pilih Kategori</option>
-            <?php while($k=mysqli_fetch_assoc($cat)){ ?>
-            <option value="<?php $k['id_category'];?>">
-                <?php ($filter_kategori == $k['id_category']) ? '' : '' ;?>
-                <?php $k['category']?>
+            <?= while($k=mysqli_fetch_assoc($cat)){ ?>
+            <option value="<?= $k['id_category'];?>">
+                <?= ($filter_kategori == $k['id_category']) ? '' : '' ;?>
+                <?= $k['category']?>
             </option>
             <?php }?>
         </select>
